@@ -594,6 +594,63 @@
         @keyframes marqueeMove { from { transform:translateX(0); } to { transform:translateX(-50%); } }
         @media (max-width:991px) { .hero-card { padding:30px 22px 24px; } .hero-card .hero-title { font-size:2.35rem; } }
         @media (prefers-reduced-motion: reduce) { .marquee-track,.hero-card::before { animation:none !important; } }
+
+        /* ===== BALIK WARNA ASLI LUNEXA: terang pink, UI lebih ramah ===== */
+        body { background:linear-gradient(160deg,#fff5f8 0%,#ffe9f0 55%,#fff0f5 100%); color:#2b2b33; }
+        .topbar .brand-title { -webkit-text-fill-color:#d81b60; color:#d81b60; }
+        .topbar .hello { color:#7a6a72; }
+        .topbar .hello b { color:#d81b60 !important; }
+        .btn-logout { background:#fff; border:1px solid #ffd6e2; color:#c2436f; }
+        .hero-card { background:#fff; border:1px solid #ffe1ea; box-shadow:0 18px 44px rgba(255,75,130,.14); color:#2b2b33; }
+        .hero-card::before { background:radial-gradient(circle, rgba(255,75,130,.28) 0%, rgba(255,117,140,.14) 42%, transparent 70%); }
+        .hero-card::after { -webkit-text-stroke:1px rgba(216,27,96,.1); }
+        .hero-card .hero-label { border-color:#ffc2d4; color:#c2185b; background:#fff0f5; }
+        .hero-card .hero-title { background:linear-gradient(92deg,#2b2b33 35%,#d81b60 78%,#ff4b82 100%); -webkit-background-clip:text; background-clip:text; }
+        .hero-stat { background:#fff7fa; border:1px solid #ffe1ea; backdrop-filter:none; }
+        .hero-stat .k { color:#a06a7d; }
+        .hero-stat .v { color:#2b2b33; }
+        .hero-stat .s { color:#7a6a72; }
+        #screen-check-area .btn-outline-brand { background:linear-gradient(135deg,#ff4b82,#ff758c) !important; color:#fff !important; box-shadow:0 14px 32px rgba(255,75,130,.35); }
+        #screen-check-area .btn-outline-brand:hover { background:linear-gradient(135deg,#ff2f72,#ff5c84) !important; box-shadow:0 16px 40px rgba(255,75,130,.45); }
+        .glass-card,.action-card { background:#fff; border:1px solid #ffe1ea; color:#2b2b33; box-shadow:0 12px 32px rgba(255,75,130,.08); backdrop-filter:none; }
+        .action-title { color:#2b2b33; }
+        .tutorial-text,.text-muted { color:#7a6a72 !important; }
+        .device-pills { background:#fff0f5; border:1px solid #ffd6e2; }
+        .device-pill { color:#8a5a6d; }
+        .device-pill.active { background:#2b2b33; color:#fff !important; }
+        .btn-outline-brand { background:#fff !important; border:1.5px solid #ff9dbd !important; color:#c2185b !important; }
+        #screen-check-area .btn-outline-brand { border:none !important; color:#fff !important; }
+        .custom-reason-card { background:#fff; border:1.5px solid #f3dbe3; color:#2b2b33; }
+        .custom-reason-card:hover { background:#fff7fa; border-color:#ff9dbd; }
+        .custom-reason-card.selected-reason { background:#fff0f5 !important; box-shadow:inset 0 0 0 1.5px #ff4b82; }
+        .custom-reason-card .fw-bold { color:#2b2b33 !important; }
+        .custom-reason-card .text-muted { color:#8a707c !important; }
+        .form-check-input { background-color:#fff; border-color:#e8b7c8; }
+        .form-check-input:checked { background-color:#ff4b82; border-color:#ff4b82; }
+        #btn-replace { background:#2b2b33 !important; color:#fff !important; }
+        #btn-replace:hover { background:#d81b60 !important; }
+        select.form-select { background:#fff; color:#2b2b33; border:1.5px solid #f3dbe3; }
+        .info-label { color:#a06a7d !important; }
+        .info-value { color:#2b2b33; }
+        .accordion-item { border-bottom:1px solid #ffe1ea; }
+        .accordion-button { color:#2b2b33 !important; }
+        .accordion-button:not(.collapsed) { color:#c2185b !important; }
+        .accordion-body { color:#5f5560; }
+        .portal-footer { border-top:1px solid #ffe1ea; color:#a06a7d; }
+        .marquee { border-top:1px solid #ffd6e2; border-bottom:1px solid #ffd6e2; }
+        .marquee-track { color:#c99aac; }
+        .marquee-track b { color:#ff4b82; }
+        .sticky-bar { background:rgba(255,255,255,.94) !important; border-top:1px solid #ffd6e2 !important; }
+        .sticky-bar .sb-claim { background:#2b2b33 !important; color:#fff !important; }
+        .alert-warning { background:#fff8e6 !important; border:1px dashed #f0c75e !important; color:#8a6d1a !important; }
+
+        .action-title { display:flex; align-items:center; gap:10px; }
+        .link-aktivasi-card .action-title::before,.garansi-card .action-title::before,.info-order-card .action-title::before,.faq-card .action-title::before { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; background:#ff4b82; color:#fff; font-size:.9rem; font-weight:800; flex:none; }
+        .link-aktivasi-card .action-title::before { content:'1'; }
+        .garansi-card .action-title::before { content:'2'; }
+        .info-order-card .action-title::before { content:'3'; }
+        .faq-card .action-title::before { content:'?'; }
+        .btn,.btn-brand { min-height:52px; }
     </style>
 </head>
 <body>
@@ -1945,7 +2002,7 @@
         }
         if (!season) return;
         var conf = {
-            natal:     { n: 110, colors: ['#ffffff','#dbeafe','#ffb6cb','#ffffff'], shape: 'snow',  speed: 0.55, size: [4,9] },
+            natal:     { n: 110, colors: ['#7fb2e5','#ff8fab','#4a86c8','#ffb6cb'], shape: 'snow',  speed: 0.55, size: [4,9] },
             tahunbaru: { n: 80, colors: ['#d81b60','#f5b301','#1f9d63','#2563eb','#ffffff'], shape: 'rect', speed: 0.9, size: [4,8] },
             ramadan:   { n: 45, colors: ['#c9a227','#e6c65c','#8a6d1a'], shape: 'star', speed: 0.35, size: [4,9] },
             lebaran:   { n: 60, colors: ['#1f9d63','#c9a227','#ffffff'], shape: 'spark', speed: 0.5, size: [3,7] },
