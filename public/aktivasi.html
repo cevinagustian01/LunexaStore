@@ -1591,6 +1591,16 @@
                         : ((usedNum !== null && maxNum)
                         ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Terpakai <b>${usedNum} dari ${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>`
                         : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : ''));
+
+                    const rowOk = (label, val, ok) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(128,128,128,.18);font-size:.82rem;"><span style="opacity:.75;">${label}</span><b style="text-align:right;">${ok===true?'\u2713 ':ok===false?'\u2715 ':''}${val}</b></div>`;
+                    const statusRows = `<div style="margin-top:10px;text-align:left;">`
+                        + rowOk('Sesi login', data.is_dead ? 'Ter-logout' : 'Aktif', !data.is_dead)
+                        + rowOk('Layar', data.is_dead ? 'Tidak bisa dicek' : (data.screen_limit ? 'Penuh' : 'Ada slot kosong'), data.is_dead ? null : !data.screen_limit)
+                        + rowOk('Paket iklan', data.has_ads===null||data.has_ads===undefined ? 'Tidak terbaca' : (data.has_ads ? 'Ya, ada iklan' : 'Tidak ada iklan'), data.has_ads===null||data.has_ads===undefined ? null : !data.has_ads)
+                        + rowOk('PIN profil', data.has_pin===null||data.has_pin===undefined ? 'Tidak terbaca' : (data.has_pin ? 'Semua profil terkunci' : 'Ada profil bebas'), data.has_pin===null||data.has_pin===undefined ? null : !data.has_pin)
+                        + (data.country ? rowOk('Negara akun', data.country, null) : '')
+                        + rowOk('Household / VPN', 'Cek di perangkat Anda, matikan VPN', null)
+                        + `</div>`;
                     if (data.is_dead) {
                         resEl.innerHTML = `
                             <div class="screen-result-box border border-danger-subtle" style="background: #fff5f5; color: #b91c1c;">
@@ -1598,6 +1608,7 @@
                                 <div style="font-size: 0.76rem; color: #7f1d1d; margin-bottom: 8px;">
                                     Sesi akun telah berakhir atau password diperbarui. Silakan klaim garansi untuk menerima akun baru.
                                 </div>
+                                ${statusRows}
                                 <button onclick="claimWarrantyWithReason('logout')" class="btn btn-sm btn-danger w-100 fw-bold py-1 shadow-sm" style="font-size: 0.78rem; border-radius: 6px;">
                                     <i class="fas fa-sync-alt me-1"></i> Ganti Akun Sekarang
                                 </button>
@@ -1611,6 +1622,7 @@
                                     Profil lain sedang menonton di akun ini sehingga memicu batas maksimal layar Netflix (Too Many Devices).
                                 </div>
                                 ${usageLine}
+                                ${statusRows}
                                 <button onclick="claimWarrantyWithReason('screen_limit')" class="btn btn-sm btn-danger w-100 fw-bold py-1 shadow-sm" style="font-size: 0.78rem; border-radius: 6px;">
                                     <i class="fas fa-sync-alt me-1"></i> Ganti Akun Bebas Limit Sekarang
                                 </button>
@@ -1628,6 +1640,7 @@
                                     Sesi akun terverifikasi normal dan siap digunakan untuk menonton.
                                 </div>
                                 ${usageLine}
+                                ${statusRows}
                             </div>
                         `;
                     } else {
