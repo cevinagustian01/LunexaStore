@@ -332,7 +332,7 @@
         :root { --ink:#1f233a; --muted2:#5b6070; }
         body { background:#fdf6f8; padding:16px; } body::before, body::after { display:none; }
         .dashboard-section { max-width:1120px; }
-        .glass-card,.action-card { background:#fff; border:1px solid #f0dde3; border-radius:16px; box-shadow:0 1px 3px rgba(31,35,58,.06); padding:22px; }
+        .glass-card,.action-card { background:#fff; border:1px solid #f0dde3; border-radius:12px; box-shadow:none; padding:22px; }
         .action-title { color:var(--ink); font-size:1.08rem; font-weight:800; letter-spacing:-.01em; }
         .action-title i { color:var(--primary); }
         .tutorial-text { color:var(--muted2); }
@@ -340,12 +340,12 @@
         .topbar .brand-title { font-size:1.5rem; margin:0; text-align:left; background:none; -webkit-text-fill-color:#d81b60; color:#d81b60; text-shadow:none; letter-spacing:.5px; }
         .topbar .hello { color:var(--muted2); font-size:.88rem; }
         .btn-logout { background:#fff; border:1px solid #ffd6e2; color:#c2436f; border-radius:999px; padding:7px 16px; font-weight:700; font-size:.82rem; }
-        .hero-card { background:#1f233a; color:#fff; border-radius:18px; padding:24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(31,35,58,.18); }
-        .hero-card .hero-label { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:#ffb6cb; font-weight:800; }
+        .hero-card { background:#1f233a; color:#fff; border-radius:14px; padding:24px; margin-bottom:20px; box-shadow:none; }
+        .hero-card .hero-label { font-size:.85rem; color:#ffb6cb; font-weight:700; }
         .hero-card .hero-title { font-size:1.45rem; font-weight:900; margin:2px 0 14px; }
         .hero-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
-        .hero-stat { background:#262b45; border:1px solid #343a57; border-radius:12px; padding:12px 14px; }
-        .hero-stat .k { font-size:.72rem; color:#ffc9d8; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+        .hero-stat { background:#262b45; border:1px solid #343a57; border-radius:10px; padding:12px 14px; }
+        .hero-stat .k { font-size:.8rem; color:#aeb4cc; font-weight:600; }
         .hero-stat .v { font-size:1.12rem; font-weight:900; margin-top:2px; }
         .hero-stat .s { font-size:.76rem; color:#e8dbe2; }
         #screen-check-area .btn-outline-brand { background:#ff4b82; color:#fff; border:none; padding:14px; font-size:.95rem; border-radius:14px; box-shadow:none; }
@@ -357,7 +357,7 @@
         .custom-reason-card { border:1.5px solid #f3dbe3; border-radius:14px; padding:13px 14px; cursor:pointer; }
         .custom-reason-card:hover { border-color:#ff9dbd; }
         .custom-reason-card.selected-reason { border-color:var(--primary); background:#fff0f5; box-shadow:0 0 0 3px rgba(255,75,130,.15); }
-        .reason-icon-circle { background:#fff0f5 !important; color:var(--primary) !important; }
+        .reason-icon-circle { background:transparent !important; color:#8a90a6 !important; width:auto !important; height:auto !important; }
         #btn-replace { background:var(--ink) !important; border-radius:14px !important; padding:15px !important; font-size:.98rem !important; box-shadow:none !important; }
         #btn-open-netflix { background:#e50914 !important; border-radius:14px !important; box-shadow:none !important; }
         .btn-outline-brand { border-radius:14px; }
@@ -448,7 +448,7 @@
                 <div class="hero-stat wide">
                     <div class="k">Layar Sekarang</div>
                     <div class="v" id="hero-screen-v">Belum dicek</div>
-                    <div class="s" id="hero-screen-s">Cek dulu sebelum mulai nonton, biar tidak kena layar penuh.</div>
+                    <div class="s" id="hero-screen-s">Periksa dulu sebelum menonton supaya tidak terkena layar penuh.</div>
                 </div>
                 <div class="hero-stat">
                     <div class="k">Paket</div>
@@ -1244,7 +1244,7 @@
                     2. Klik <b>"Buka Netflix Sekarang"</b> di atas<br>
                     3. Masukkan 8 digit kode yang tampil di layar TV Anda<br>
                     4. TV Anda akan otomatis login dan langsung siap digunakan<br>
-                    5. Enjoy Netflix di Smart TV Anda!
+                    5. Netflix siap ditonton di Smart TV Anda.
                 `;
             } else if (dev === "pc") {
                 dynInstruction.innerHTML = `
@@ -1255,7 +1255,7 @@
                     1. Klik tombol <b>"Buka Netflix Sekarang"</b> di atas<br>
                     2. Browser Anda akan langsung diarahkan dan otomatis login<br>
                     3. Jika muncul layar hitam, klik link <i>Bersihkan Cookies</i> di atas terlebih dahulu<br>
-                    4. Enjoy Netflix di PC/Laptop Anda!
+                    4. Netflix siap ditonton di PC/Laptop Anda.
                 `;
             } else {
                 dynInstruction.innerHTML = `
@@ -1267,7 +1267,7 @@
                     2. Klik tombol <b>"Buka Netflix Sekarang"</b> di atas<br>
                     3. Pada halaman Netflix web, klik tombol <b>"Open App"</b><br>
                     4. Aplikasi Netflix akan otomatis terbuka dan langsung login<br>
-                    5. Enjoy Netflix di HP Anda!
+                    5. Netflix siap ditonton di HP Anda.
                 `;
             }
         }
@@ -1310,7 +1310,7 @@
                     const hv = document.getElementById('hero-screen-v');
                     const hs = document.getElementById('hero-screen-s');
                     if (hv) hv.innerText = data.active_now + ' dari ' + data.max_streams_num + ' layar';
-                    if (hs) hs.innerText = data.active_now >= data.max_streams_num ? 'Layar penuh, tunggu dulu.' : 'Sisa ' + (data.max_streams_num - data.active_now) + ' slot, aman buat buka.';
+                    if (hs) hs.innerText = data.active_now >= data.max_streams_num ? 'Layar penuh, tunggu dulu.' : 'Sisa ' + (data.max_streams_num - data.active_now) + ' slot, aman untuk dibuka.';
                 }
                 if (data.ok) {
                     const usedNum = (data.used_users === null || data.used_users === undefined) ? null : Number(data.used_users);
@@ -1324,7 +1324,7 @@
                         ? `<div style="font-size: 0.72rem; margin-bottom: 8px; opacity: 0.85;">${activeDevices.map(d => `<div><i class="fas fa-play-circle me-1"></i> ${d.name || 'Device'}${d.profile && d.profile !== 'Unknown' ? ' &bull; Profil ' + d.profile : ''}${d.minutes_ago !== null && d.minutes_ago !== undefined ? ' &bull; aktif ' + d.minutes_ago + ' mnt lalu' : ''}</div>`).join('')}</div>`
                         : '';
                     const usageLine = (activeNow !== null && maxNum)
-                        ? `<div class="screen-stat-big">${activeNow} <span style="font-size:1rem; font-weight:700;">dari ${maxNum} layar lagi nonton</span></div><div style="font-size: 0.82rem; margin: 4px 0 8px;">${activeNow >= maxNum ? '<b>Layar penuh, tunggu dulu sebelum buka.</b>' : 'Sisa <b>' + (maxNum - activeNow) + ' slot</b>, aman buat buka sekarang.'} Risiko screen limit: <b>${riskTxt}</b> &bull; Dicek ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})} WIB</div>` + deviceList
+                        ? `<div class="screen-stat-big">${activeNow} <span style="font-size:1rem; font-weight:700;">dari ${maxNum} layar sedang menonton</span></div><div style="font-size: 0.82rem; margin: 4px 0 8px;">${activeNow >= maxNum ? '<b>Layar penuh, tunggu dulu sebelum membuka.</b>' : 'Sisa <b>' + (maxNum - activeNow) + ' slot</b>, aman untuk dibuka sekarang.'} Risiko screen limit: <b>${riskTxt}</b> &bull; Dicek ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})} WIB</div>` + deviceList
                         : ((usedNum !== null && maxNum)
                         ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Terpakai <b>${usedNum} dari ${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>`
                         : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : ''));
@@ -1356,7 +1356,7 @@
                     } else if (data.live) {
                         const maxStr = data.max_streams || (data.plan && data.plan.toLowerCase().includes('premium') ? '4 Layar (4K)' : '2 Layar (1080p)');
                         resEl.innerHTML = `
-                            <div class="screen-result-box border border-success-subtle" style="background: #f0fdf4; color: #166534;">
+                            <div class="screen-result-box" style="background:#1d3a2e; color:#d9f2e4; border:1px solid #2c5a45;">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="fw-bold"><i class="fas fa-check-circle me-1 text-success"></i> Akun Aktif & Sesi Valid</span>
                                     <span class="badge bg-success text-white" style="font-size: 0.7rem; font-weight: 600;">${maxStr}</span>
