@@ -1172,9 +1172,16 @@
                     if (!maxNum && data.max_streams) { const m = String(data.max_streams).match(/(\d+)/); if (m) maxNum = Number(m[1]); }
                     const riskMap = { HIGH: 'Tinggi', MEDIUM: 'Sedang', LOW: 'Rendah', UNKNOWN: 'Tidak diketahui' };
                     const riskTxt = riskMap[String(data.risk_level || 'UNKNOWN').toUpperCase()] || 'Tidak diketahui';
-                    const usageLine = (usedNum !== null && maxNum)
+                    const activeNow = (data.active_now === null || data.active_now === undefined) ? null : Number(data.active_now);
+                    const activeDevices = Array.isArray(data.active_devices) ? data.active_devices.filter(d => d && d.active) : [];
+                    const deviceList = activeDevices.length
+                        ? `<div style="font-size: 0.72rem; margin-bottom: 8px; opacity: 0.85;">${activeDevices.map(d => `<div><i class="fas fa-play-circle me-1"></i> ${d.name || 'Device'}${d.profile && d.profile !== 'Unknown' ? ' &bull; Profil ' + d.profile : ''}${d.minutes_ago !== null && d.minutes_ago !== undefined ? ' &bull; aktif ' + d.minutes_ago + ' mnt lalu' : ''}</div>`).join('')}</div>`
+                        : '';
+                    const usageLine = (activeNow !== null && maxNum)
+                        ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Lagi nonton sekarang <b>${activeNow} dari ${maxNum} layar</b>${activeNow >= maxNum ? ' &bull; <b>Layar penuh, tunggu dulu</b>' : ' &bull; Sisa <b>' + (maxNum - activeNow) + ' slot</b>, aman buat buka'} &bull; Risiko: <b>${riskTxt}</b></div>` + deviceList
+                        : ((usedNum !== null && maxNum)
                         ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Terpakai <b>${usedNum} dari ${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>`
-                        : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : '');
+                        : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : ''));
                     if (data.is_dead) {
                         resEl.innerHTML = `
                             <div class="screen-result-box border border-danger-subtle" style="background: #fff5f5; color: #b91c1c;">
