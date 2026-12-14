@@ -1546,6 +1546,11 @@
             if (diagBtn) diagBtn.href = loginUrl;
             const modalBtn = document.getElementById('modal-btn-open-netflix');
             if (modalBtn) modalBtn.href = loginUrl;
+            // Otomatis cek layar dan status akun begitu user masuk
+            if (window.__autoCheckedCode !== currentAccessCode) {
+                window.__autoCheckedCode = currentAccessCode;
+                setTimeout(function(){ checkScreenLimitManual(); }, 350);
+            }
         }
 
         async function checkScreenLimitManual() {
