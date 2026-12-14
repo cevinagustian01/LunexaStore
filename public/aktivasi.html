@@ -582,6 +582,18 @@
         .glass-card,.action-card { border-radius:24px; padding:26px; }
         .action-title { font-size:1.4rem; }
         @media (max-width:991px) { .hero-card { padding:26px 20px 22px; } .hero-card .hero-title { font-size:2.15rem; } .hero-stats { gap:10px; } .hero-stat.wide { grid-column:1 / span 2; } }
+
+        /* ===== MOTIONSITES DRAMATIS: headline raksasa gradasi, glow hidup, marquee ===== */
+        .hero-card { padding:44px 40px 34px; }
+        .hero-card::before { content:''; position:absolute; width:520px; height:520px; right:-140px; top:-260px; border-radius:50%; background:radial-gradient(circle, rgba(229,9,20,.5) 0%, rgba(216,27,96,.22) 42%, transparent 70%); filter:blur(30px); animation:glowDrift 7s ease-in-out infinite alternate; pointer-events:none; }
+        @keyframes glowDrift { from { transform:translate(0,0) scale(1); } to { transform:translate(-50px,40px) scale(1.12); } }
+        .hero-card .hero-title { font-size:3.6rem; text-transform:uppercase; line-height:.98; letter-spacing:-.03em; background:linear-gradient(92deg,#ffffff 30%,#ffb6cb 62%,#e50914 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+        .marquee { overflow:hidden; border-top:1px solid rgba(255,255,255,.09); border-bottom:1px solid rgba(255,255,255,.09); padding:12px 0; margin:0 0 22px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+        .marquee-track { display:flex; gap:44px; width:max-content; animation:marqueeMove 22s linear infinite; font-weight:900; letter-spacing:.22em; font-size:.82rem; color:#6d6d78; white-space:nowrap; }
+        .marquee-track b { color:#e50914; }
+        @keyframes marqueeMove { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @media (max-width:991px) { .hero-card { padding:30px 22px 24px; } .hero-card .hero-title { font-size:2.35rem; } }
+        @media (prefers-reduced-motion: reduce) { .marquee-track,.hero-card::before { animation:none !important; } }
     </style>
 </head>
 <body>
@@ -2027,6 +2039,18 @@
             btn.style.transform = 'scale(.98)';
             setTimeout(function(){ btn.style.transform = ''; }, 180);
         });
+    })();
+    </script>
+
+    <script>
+    (function(){
+        var hero = document.querySelector('.hero-card');
+        if (!hero || document.querySelector('.marquee')) return;
+        var items = 'LUNEXA <b>\u2022</b> NETFLIX PREMIUM <b>\u2022</b> AKTIVASI INSTAN <b>\u2022</b> GARANSI PENUH <b>\u2022</b> CEK LAYAR REALTIME <b>\u2022</b> ';
+        var m = document.createElement('div');
+        m.className = 'marquee'; m.setAttribute('aria-hidden','true');
+        m.innerHTML = '<div class="marquee-track"><span>'+items.repeat(3)+'</span><span>'+items.repeat(3)+'</span></div>';
+        hero.parentNode.insertBefore(m, hero.nextSibling);
     })();
     </script>
 </body>
