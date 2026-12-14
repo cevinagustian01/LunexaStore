@@ -1772,5 +1772,97 @@
             }
         });
     </script>
+
+    <!-- Efek musiman otomatis: salju Natal, confetti Tahun Baru, Ramadan, Idul Fitri, kemerdekaan, summer -->
+    <script>
+    (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var now = new Date();
+        var m = now.getMonth() + 1, d = now.getDate();
+        var season = null;
+        try {
+            var parts = new Intl.DateTimeFormat('en-u-ca-islamic', {month:'numeric', day:'numeric'}).formatToParts(now);
+            var hm = 0, hd = 0;
+            parts.forEach(function(p){ if(p.type==='month') hm=parseInt(p.value,10); if(p.type==='day') hd=parseInt(p.value,10); });
+            if (hm === 9) season = 'ramadan';
+            else if (hm === 10 && hd <= 3) season = 'lebaran';
+        } catch (e) {}
+        if (!season) {
+            if ((m === 12 && d >= 27) || (m === 1 && d <= 2)) season = 'tahunbaru';
+            else if (m === 12) season = 'natal';
+            else if (m === 8) season = 'merdeka';
+            else if (m === 6 || m === 7) season = 'summer';
+        }
+        if (!season) return;
+        var conf = {
+            natal:     { n: 70, colors: ['#7fb2e5','#4a86c8','#d81b60','#a8c8ec'], shape: 'snow',  speed: 0.55, size: [2,5] },
+            tahunbaru: { n: 80, colors: ['#d81b60','#f5b301','#1f9d63','#2563eb','#ffffff'], shape: 'rect', speed: 0.9, size: [4,8] },
+            ramadan:   { n: 45, colors: ['#c9a227','#e6c65c','#8a6d1a'], shape: 'star', speed: 0.35, size: [4,9] },
+            lebaran:   { n: 60, colors: ['#1f9d63','#c9a227','#ffffff'], shape: 'spark', speed: 0.5, size: [3,7] },
+            merdeka:   { n: 70, colors: ['#e11d2e','#ffffff','#b91c1c'], shape: 'rect', speed: 0.8, size: [5,9] },
+            summer:    { n: 40, colors: ['#f5b301','#ff8a3d','#ffd166'], shape: 'rise', speed: 0.4, size: [2,5] }
+        }[season];
+        var canvas = document.createElement('canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2000;';
+        document.body.appendChild(canvas);
+        var ctx = canvas.getContext('2d');
+        var W = 0, H = 0;
+        function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+        resize(); window.addEventListener('resize', resize);
+        function rnd(a,b){ return a + Math.random()*(b-a); }
+        var parts2 = [];
+        for (var i=0;i<conf.n;i++) parts2.push({
+            x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight,
+            s: rnd(conf.size[0], conf.size[1]), v: rnd(0.5,1.4)*conf.speed,
+            ph: rnd(0, Math.PI*2), sw: rnd(0.4,1.4), rot: rnd(0, Math.PI*2), vr: rnd(-0.02,0.02),
+            c: conf.colors[Math.floor(Math.random()*conf.colors.length)], a: rnd(0.45,0.95)
+        });
+        function star(x,y,r,rot){
+            ctx.beginPath();
+            for (var k=0;k<10;k++){
+                var ang = rot + k*Math.PI/5, rad = (k%2===0)? r : r*0.45;
+                var px = x + Math.cos(ang)*rad, py = y + Math.sin(ang)*rad;
+                if (k===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+            }
+            ctx.closePath(); ctx.fill();
+        }
+        var t = 0;
+        function frame(){
+            t += 0.016;
+            ctx.clearRect(0,0,W,H);
+            parts2.forEach(function(p){
+                if (conf.shape === 'rise') { p.y -= p.v; if (p.y < -10){ p.y = H+10; p.x = Math.random()*W; } }
+                else { p.y += p.v; if (p.y > H+12){ p.y = -12; p.x = Math.random()*W; } }
+                var x = p.x + Math.sin(t*p.sw + p.ph) * 18;
+                p.rot += p.vr;
+                ctx.globalAlpha = p.a;
+                ctx.fillStyle = p.c;
+                if (conf.shape === 'snow' || conf.shape === 'rise') {
+                    ctx.beginPath(); ctx.arc(x, p.y, p.s/2, 0, Math.PI*2); ctx.fill();
+                    if (conf.shape === 'snow' && p.s > 3.6) {
+                        ctx.strokeStyle = p.c; ctx.lineWidth = 1;
+                        for (var k=0;k<3;k++){
+                            var ang = p.rot + k*Math.PI/3;
+                            ctx.beginPath();
+                            ctx.moveTo(x - Math.cos(ang)*p.s, p.y - Math.sin(ang)*p.s);
+                            ctx.lineTo(x + Math.cos(ang)*p.s, p.y + Math.sin(ang)*p.s);
+                            ctx.stroke();
+                        }
+                    }
+                } else if (conf.shape === 'star' || conf.shape === 'spark') {
+                    star(x, p.y, p.s, p.rot);
+                } else {
+                    ctx.save(); ctx.translate(x, p.y); ctx.rotate(p.rot);
+                    ctx.fillRect(-p.s/2, -p.s/4, p.s, p.s/2);
+                    ctx.restore();
+                }
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    })();
+    </script>
 </body>
 </html>
