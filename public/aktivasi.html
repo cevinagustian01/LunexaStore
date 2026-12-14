@@ -703,6 +703,7 @@
                     <h5 class="modal-title fw-bold" id="diagModalLabel" style="font-size: 1.05rem;">
                         <i class="fas fa-shield-virus text-info me-2"></i> Diagnostik & Penggantian Akun
                     </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4 text-center" style="font-size: 0.9rem; color: #333;">
                     
@@ -744,8 +745,14 @@
                             </div>
                         </div>
 
-                        <div class="text-muted small">
+                        <div class="text-muted small mb-3">
                             <i class="fas fa-info-circle text-primary me-1"></i> Mohon tunggu sebentar, sistem sedang memverifikasi akun pengganti...
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary w-100 py-2 fw-semibold" data-bs-dismiss="modal" style="border-radius: 10px; font-size: 0.85rem;">
+                            Tutup
+                        </button>
+                        <div class="text-muted mt-2" style="font-size: 0.72rem;">
+                            Menutup tampilan ini tidak membatalkan proses klaim yang sedang berjalan.
                         </div>
                     </div>
 
@@ -781,8 +788,11 @@
                         <a id="diag-btn-netflix" href="#" target="_blank" class="btn text-white fw-bold w-100 py-2 mb-2" style="background: linear-gradient(135deg, #e50914, #ff334b); border: none; border-radius: 10px; font-size: 0.95rem; box-shadow: 0 4px 14px rgba(229, 9, 20, 0.25);">
                             <i class="fas fa-play me-2"></i> Buka Netflix Sekarang
                         </a>
-                        <button type="button" class="btn btn-outline-secondary w-100 py-2 fw-semibold" onclick="closeDiagAndShowGuide()" style="border-radius: 10px; font-size: 0.82rem;">
+                        <button type="button" class="btn btn-outline-secondary w-100 py-2 fw-semibold mb-2" onclick="closeDiagAndShowGuide()" style="border-radius: 10px; font-size: 0.82rem;">
                             <i class="fas fa-book-open me-1"></i> Panduan Reset TV / HP & Tutup
+                        </button>
+                        <button type="button" class="btn btn-secondary w-100 py-2 fw-semibold" data-bs-dismiss="modal" style="border-radius: 10px; font-size: 0.85rem;">
+                            Tutup
                         </button>
                     </div>
 
@@ -955,8 +965,10 @@
                 if(data.ok) {
                     currentOrderData = data.order;
                     currentAccessCode = code;
+                    try { localStorage.setItem('lunexa_access_code', code); } catch (e) {}
                     renderDashboard();
                 } else {
+                    try { localStorage.removeItem('lunexa_access_code'); } catch (e) {}
                     showAlert('login-alert', data.error || 'Gagal memuat data pesanan.', 'danger');
                 }
             } catch (err) {
@@ -1258,6 +1270,7 @@
         function logout() {
             currentOrderData = null;
             currentAccessCode = "";
+            try { localStorage.removeItem('lunexa_access_code'); } catch (e) {}
             document.getElementById('access_code').value = '';
             document.getElementById('login-screen').style.display = 'block';
             document.getElementById('dashboard-screen').style.display = 'none';
@@ -1546,10 +1559,14 @@
             if (sp) sp.style.display = isLoading ? 'inline-block' : 'none';
         }
 
-        // Auto-login jika URL memiliki parameter ?code=ORD-XXXXX
+        // Auto-login dari parameter ?code=ORD-XXXXX atau kode tersimpan di browser,
+        // supaya refresh tidak perlu masukin kode lagi
         window.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
-            const codeParam = urlParams.get('code');
+            let codeParam = urlParams.get('code');
+            if (!codeParam) {
+                try { codeParam = localStorage.getItem('lunexa_access_code'); } catch (e) {}
+            }
             if (codeParam) {
                 const codeInput = document.getElementById('access_code');
                 if (codeInput) {
