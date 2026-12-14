@@ -448,6 +448,39 @@
         .btn,.btn-brand,.btn-outline-brand,#btn-replace,#btn-open-netflix,#screen-check-area .btn-outline-brand,.sticky-bar button { border-radius:3px !important; }
         .form-label i,#btn-replace i,#btn-open-netflix i,.btn-outline-brand i { display:none !important; }
         select.form-select { border:1px solid #161616; border-radius:3px; }
+
+        /* ===== MOTION SYSTEM: spring, morph, stagger, rolling, exit cepat, reduced motion ===== */
+        :root { --ease-out:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1); }
+        body { background:#faf7f2; }
+        .hero-card,.glass-card,.action-card,.portal-footer { background:transparent; }
+        .glass-card,.action-card { background:#fff; border:1px solid #ece5da; border-top:2px solid #161616; padding:22px 22px 26px; }
+        @keyframes riseIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+        .topbar { animation:riseIn .25s var(--ease-out) both; }
+        .hero-card { animation:riseIn .25s var(--ease-out) 40ms both; }
+        .mobile-grid > *, .left-col-wrapper > *, .right-col-wrapper > * { animation:riseIn .25s var(--ease-out) both; }
+        .mobile-grid > *:nth-child(1), .left-col-wrapper > *:nth-child(1) { animation-delay:80ms; }
+        .mobile-grid > *:nth-child(2), .right-col-wrapper > *:nth-child(1) { animation-delay:120ms; }
+        .mobile-grid > *:nth-child(3), .right-col-wrapper > *:nth-child(2) { animation-delay:160ms; }
+        .mobile-grid > *:nth-child(4) { animation-delay:200ms; }
+        .custom-reason-card { transition:background .18s var(--ease-out), box-shadow .18s var(--ease-out), transform .18s var(--spring); }
+        .custom-reason-card:active { transform:scale(.99); }
+        .custom-reason-card.selected-reason { transform:translateX(2px); }
+        .btn,.btn-brand,.btn-outline-brand,.device-pill,.btn-logout { transition:transform .18s var(--spring), background .18s var(--ease-out), color .18s var(--ease-out), opacity .15s var(--ease-out); }
+        .btn:active,.btn-brand:active,.btn-outline-brand:active,.device-pill:active,.btn-logout:active { transform:scale(.97); }
+        .device-pill.active { transform:scale(1.02); }
+        #screen-check-area .btn-outline-brand:disabled { opacity:.75; transform:scale(.99); }
+        @keyframes morphIn { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
+        .screen-result-box { animation:morphIn .22s var(--spring) both; }
+        .modal.fade .modal-dialog { transition:transform .22s var(--spring), opacity .15s var(--ease-out); transform:translateY(24px) scale(.97); }
+        .modal.show .modal-dialog { transform:none; }
+        .accordion-collapse { transition:height .22s var(--ease-out); }
+        .accordion-button::after { transition:transform .2s var(--spring); }
+        .hero-stat .v { display:inline-block; }
+        .roll-digit { display:inline-block; animation:rollIn .3s var(--ease-out) both; }
+        @keyframes rollIn { from { transform:translateY(60%); opacity:0; } to { transform:none; opacity:1; } }
+        @media (prefers-reduced-motion: reduce) {
+            *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; }
+        }
     </style>
 </head>
 <body>
@@ -1866,6 +1899,33 @@
             requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
+    })();
+    </script>
+
+    <script>
+    // Rolling numbers: digit bergulir saat nilai statistik berubah
+    (function(){
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) return;
+        ['hero-screen-v','hero-warranty'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (!el) return;
+            var last = el.textContent;
+            new MutationObserver(function(){
+                var now = el.textContent;
+                if (now === last || el.querySelector('.roll-digit')) { last = now; return; }
+                last = now;
+                el.innerHTML = now.split('').map(function(ch,i){
+                    return /[0-9]/.test(ch) ? '<span class="roll-digit" style="animation-delay:'+(i*40)+'ms">'+ch+'</span>' : ch;
+                }).join('');
+            }).observe(el, {childList:true, characterData:true, subtree:true});
+        });
+        // Morph tombol cek: berubah jadi loading lalu kembali
+        var btn = document.querySelector('#screen-check-area .btn-outline-brand');
+        if (btn) btn.addEventListener('click', function(){
+            btn.style.transform = 'scale(.98)';
+            setTimeout(function(){ btn.style.transform = ''; }, 180);
+        });
     })();
     </script>
 </body>
