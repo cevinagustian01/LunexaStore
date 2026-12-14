@@ -444,6 +444,10 @@
             .sticky-bar button { border-radius:3px; }
             .sticky-bar .sb-claim { background:#fff; color:#161616; border:2px solid #161616; }
         }
+
+        .btn,.btn-brand,.btn-outline-brand,#btn-replace,#btn-open-netflix,#screen-check-area .btn-outline-brand,.sticky-bar button { border-radius:3px !important; }
+        .form-label i,#btn-replace i,#btn-open-netflix i,.btn-outline-brand i { display:none !important; }
+        select.form-select { border:1px solid #161616; border-radius:3px; }
     </style>
 </head>
 <body>
@@ -1795,7 +1799,7 @@
         }
         if (!season) return;
         var conf = {
-            natal:     { n: 70, colors: ['#7fb2e5','#4a86c8','#d81b60','#a8c8ec'], shape: 'snow',  speed: 0.55, size: [2,5] },
+            natal:     { n: 110, colors: ['#7fb2e5','#4a86c8','#d81b60','#a8c8ec'], shape: 'snow',  speed: 0.55, size: [4,9] },
             tahunbaru: { n: 80, colors: ['#d81b60','#f5b301','#1f9d63','#2563eb','#ffffff'], shape: 'rect', speed: 0.9, size: [4,8] },
             ramadan:   { n: 45, colors: ['#c9a227','#e6c65c','#8a6d1a'], shape: 'star', speed: 0.35, size: [4,9] },
             lebaran:   { n: 60, colors: ['#1f9d63','#c9a227','#ffffff'], shape: 'spark', speed: 0.5, size: [3,7] },
@@ -1839,8 +1843,8 @@
                 ctx.globalAlpha = p.a;
                 ctx.fillStyle = p.c;
                 if (conf.shape === 'snow' || conf.shape === 'rise') {
-                    ctx.beginPath(); ctx.arc(x, p.y, p.s/2, 0, Math.PI*2); ctx.fill();
-                    if (conf.shape === 'snow' && p.s > 3.6) {
+                    ctx.beginPath(); ctx.arc(x, p.y, p.s/2.4, 0, Math.PI*2); ctx.fill();
+                    if (conf.shape === 'snow' && p.s > 7.2) {
                         ctx.strokeStyle = p.c; ctx.lineWidth = 1;
                         for (var k=0;k<3;k++){
                             var ang = p.rot + k*Math.PI/3;
