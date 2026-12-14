@@ -327,6 +327,67 @@
             line-height: 1.5;
             animation: fadeIn 0.3s ease;
         }
+
+        /* ===== REDESIGN 2026-12-15 ===== */
+        :root { --ink:#1f233a; --muted2:#5b6070; }
+        body { background: linear-gradient(160deg,#fff5f8 0%,#ffe9f0 55%,#fff0f5 100%); padding:16px; }
+        .dashboard-section { max-width:1120px; }
+        .glass-card,.action-card { background:#fff; border:1px solid #ffe1ea; border-radius:20px; box-shadow:0 10px 30px rgba(255,75,130,.08); padding:22px; }
+        .action-title { color:var(--ink); font-size:1.08rem; font-weight:800; letter-spacing:-.01em; }
+        .action-title i { color:var(--primary); }
+        .tutorial-text { color:var(--muted2); }
+        .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+        .topbar .brand-title { font-size:1.5rem; margin:0; text-align:left; }
+        .topbar .hello { color:var(--muted2); font-size:.88rem; }
+        .btn-logout { background:#fff; border:1px solid #ffd6e2; color:#c2436f; border-radius:999px; padding:7px 16px; font-weight:700; font-size:.82rem; }
+        .hero-card { background:linear-gradient(135deg,#1f233a 0%,#33213d 60%,#5b2140 100%); color:#fff; border-radius:24px; padding:24px; margin-bottom:20px; box-shadow:0 18px 40px rgba(31,35,58,.25); }
+        .hero-card .hero-label { font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:#ffb6cb; font-weight:800; }
+        .hero-card .hero-title { font-size:1.45rem; font-weight:900; margin:2px 0 14px; }
+        .hero-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+        .hero-stat { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:12px 14px; }
+        .hero-stat .k { font-size:.72rem; color:#ffc9d8; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+        .hero-stat .v { font-size:1.12rem; font-weight:900; margin-top:2px; }
+        .hero-stat .s { font-size:.76rem; color:#e8dbe2; }
+        #screen-check-area .btn-outline-brand { background:#ff4b82; color:#fff; border:none; padding:14px; font-size:.95rem; border-radius:14px; box-shadow:0 8px 20px rgba(255,75,130,.35); }
+        #screen-check-area .btn-outline-brand:hover { background:#ff2f72; color:#fff; }
+        .screen-stat-big { font-size:1.6rem; font-weight:900; line-height:1.1; }
+        .device-pills { background:#fff0f5; border-color:#ffd6e2; }
+        .device-pill { padding:12px 6px; color:#8a5a6d; }
+        .device-pill.active { background:var(--ink); color:#fff !important; box-shadow:0 6px 16px rgba(31,35,58,.3); }
+        .custom-reason-card { border:1.5px solid #f3dbe3; border-radius:14px; padding:13px 14px; cursor:pointer; }
+        .custom-reason-card:hover { border-color:#ff9dbd; }
+        .custom-reason-card.selected-reason { border-color:var(--primary); background:#fff0f5; box-shadow:0 0 0 3px rgba(255,75,130,.15); }
+        .reason-icon-circle { background:#fff0f5 !important; color:var(--primary) !important; }
+        #btn-replace { background:var(--ink) !important; border-radius:14px !important; padding:15px !important; font-size:.98rem !important; box-shadow:0 10px 24px rgba(31,35,58,.28) !important; }
+        #btn-open-netflix { background:#e50914 !important; border-radius:14px !important; box-shadow:0 10px 24px rgba(229,9,20,.3) !important; }
+        .btn-outline-brand { border-radius:14px; }
+        .info-label { color:var(--muted2); }
+        .info-value { color:var(--ink); font-weight:700; }
+        .accordion-button { font-weight:700; color:var(--ink); }
+        .accordion-button:not(.collapsed) { background:#fff0f5; color:#c2185b; box-shadow:none; }
+        .sticky-bar { display:none; }
+        .portal-footer { text-align:center; color:#9a7b88; font-size:.8rem; padding:22px 0 6px; }
+        @media (min-width:992px) {
+            .mobile-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:20px; align-items:start; }
+            .left-col-wrapper,.right-col-wrapper { display:contents; }
+            .link-aktivasi-card { grid-column:1; grid-row:1 / span 2; }
+            .garansi-card { grid-column:2; grid-row:1; }
+            .info-order-card { grid-column:2; grid-row:2; }
+            .faq-card { grid-column:1 / span 2; grid-row:3; }
+            .mobile-grid .glass-card,.mobile-grid .action-card { margin-bottom:0 !important; width:100%; }
+        }
+        @media (max-width:991px) {
+            body { padding:12px 12px 92px; }
+            .hero-stats { grid-template-columns:1fr 1fr; }
+            .hero-stat.wide { grid-column:1 / span 2; }
+            .hero-card { padding:18px; border-radius:20px; }
+            .hero-card .hero-title { font-size:1.22rem; }
+            .glass-card,.action-card { padding:18px 16px; border-radius:18px; }
+            .sticky-bar { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-top:1px solid #ffd6e2; z-index:1050; }
+            .sticky-bar button { flex:1; border:none; border-radius:14px; padding:14px 8px; font-weight:800; font-size:.92rem; }
+            .sticky-bar .sb-netflix { background:#e50914; color:#fff; }
+            .sticky-bar .sb-claim { background:var(--ink); color:#fff; }
+        }
     </style>
 </head>
 <body>
@@ -372,10 +433,35 @@
 
     <!-- DASHBOARD SCREEN -->
     <div id="dashboard-screen" class="dashboard-section">
-        <div class="text-center mb-4">
-            <h2 class="brand-title" style="font-size: 1.8rem;">Portal Layanan</h2>
-            <p class="subtitle" style="margin-bottom: 0;">Halo, <b id="d_username" style="color:var(--primary);">Customer</b>!</p>
-            <button onclick="logout()" class="btn btn-sm btn-light mt-3 text-muted rounded-pill px-3 shadow-sm border"><i class="fas fa-sign-out-alt me-1"></i>Keluar</button>
+        <div class="topbar">
+            <div>
+                <h2 class="brand-title">LUNEXA</h2>
+                <div class="hello">Halo, <b id="d_username" style="color:var(--primary);">Customer</b>! Ini portal layanan pesanan Anda.</div>
+            </div>
+            <button onclick="logout()" class="btn-logout"><i class="fas fa-sign-out-alt me-1"></i>Keluar</button>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-label">Status Akun Anda</div>
+            <div class="hero-title" id="hero-title">Memuat status akun...</div>
+            <div class="hero-stats">
+                <div class="hero-stat wide">
+                    <div class="k">Layar Sekarang</div>
+                    <div class="v" id="hero-screen-v">Belum dicek</div>
+                    <div class="s" id="hero-screen-s">Klik tombol di bawah sebelum mulai nonton.</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="k">Paket</div>
+                    <div class="v" id="hero-plan">-</div>
+                    <div class="s" id="hero-device">-</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="k">Sisa Garansi</div>
+                    <div class="v" id="hero-warranty">-</div>
+                    <div class="s" id="hero-warranty-s">-</div>
+                </div>
+            </div>
+            <div id="hero-screen-slot"></div>
         </div>
 
         <div class="row g-4 mobile-grid">
@@ -414,7 +500,7 @@
 
                     <!-- KENDALA SELECTOR CHIPS -->
                     <div class="mb-3">
-                        <div class="custom-reason-card selected-reason" onclick="selectReason('logout', this)">
+                        <div class="custom-reason-card" onclick="selectReason('logout', this)">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center">
                                     <div class="reason-icon-circle me-2 text-danger" style="background: #fff0f0;">
@@ -425,7 +511,7 @@
                                         <div class="text-muted" style="font-size: 0.72rem;">Sesi login habis atau tidak dapat masuk</div>
                                     </div>
                                 </div>
-                                <input class="form-check-input ms-2" type="radio" name="replace_reason" id="reason_logout" value="logout" checked>
+                                <input class="form-check-input ms-2" type="radio" name="replace_reason" id="reason_logout" value="logout">
                             </div>
                         </div>
 
@@ -518,7 +604,7 @@
                     </div>
 
                     <button id="btn-replace" onclick="claimWarranty()" class="btn-brand" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); font-size: 0.92rem; padding: 12px; margin-top: 5px;">
-                        <span id="replace-text"><i class="fas fa-tools me-2"></i> Ganti Akun Sekarang</span>
+                        <span id="replace-text"><i class="fas fa-tools me-2"></i> Klaim Garansi, Ganti Akun Baru</span>
                         <div id="replace-spinner" class="spinner-border spinner-border-sm" role="status" style="display: none;"></div>
                     </button>
                 </div>
@@ -577,7 +663,7 @@
                         <i class="fas fa-times-circle me-2"></i> Masa garansi Anda telah habis. Link tidak tersedia.
                     </div>
                     <div id="activation-dead" class="alert alert-warning mt-3 mb-0" style="display:none;">
-                        <i class="fas fa-exclamation-triangle me-2"></i> Akun ini terdeteksi tidak aktif/berkendala. Silakan klik tombol <b>Ganti Akun Sekarang</b> di sebelah untuk mendapatkan akun baru.
+                        <i class="fas fa-exclamation-triangle me-2"></i> Akun ini terdeteksi tidak aktif/berkendala. Silakan klaim garansi di kartu <b>Klaim Garansi &amp; Ganti Akun</b> untuk mendapatkan akun baru.
                     </div>
 
                     <!-- CEK STATUS LAYAR (selalu tampil selama garansi aktif, termasuk akun kendala) -->
@@ -610,11 +696,7 @@
                             </h2>
                             <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Peringatan <b>"Too Many Devices"</b> terjadi jika profil lain sedang menonton di batas maksimal.
-                                    <br><br>
-                                    <button onclick="claimWarrantyWithReason('screen_limit')" class="btn btn-sm btn-outline-primary rounded-pill w-100 fw-bold">
-                                        <i class="fas fa-sync-alt me-1"></i> Ganti Akun Kena Screen Limit
-                                    </button>
+                                    Peringatan <b>"Too Many Devices"</b> terjadi jika profil lain sedang menonton di batas maksimal. Cek dulu status layar di kartu status di atas. Kalau layarnya lagi penuh, tunggu sebentar lalu coba lagi. Kalau terus penuh, klaim garansi dengan kendala Layar Penuh.
                                 </div>
                             </div>
                         </div>
@@ -627,11 +709,7 @@
                             </h2>
                             <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Jika Anda tiba-tiba ter-logout dan muncul peringatan <b>"Incorrect Password"</b> atau <b>"Tidak dapat masuk"</b>.
-                                    <br><br>
-                                    <button onclick="claimWarrantyWithReason('logout')" class="btn btn-sm btn-outline-danger rounded-pill w-100 fw-bold">
-                                        <i class="fas fa-sync-alt me-1"></i> Ganti Akun Ter-logout / Mati
-                                    </button>
+                                    Jika Anda tiba-tiba ter-logout dan muncul peringatan <b>"Incorrect Password"</b> atau <b>"Tidak dapat masuk"</b>, coba tombol Buka Netflix Sekarang sekali lagi. Kalau tetap gagal, klaim garansi dengan kendala Ter-logout.
                                 </div>
                             </div>
                         </div>
@@ -644,11 +722,7 @@
                             </h2>
                             <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Jika muncul layar TV meminta Update Household (Rumah Tangga Netflix) atau kendala Lokasi/VPN.
-                                    <br><br>
-                                    <button onclick="claimWarrantyWithReason('location_vpn')" class="btn btn-sm btn-outline-warning rounded-pill w-100 fw-bold">
-                                        <i class="fas fa-sync-alt me-1"></i> Ganti Akun Kena Household / VPN
-                                    </button>
+                                    Jika muncul layar TV meminta Update Household (Rumah Tangga Netflix) atau kendala Lokasi/VPN, matikan VPN lalu coba lagi. Kalau tetap muncul, klaim garansi dengan kendala Household / Lokasi.
                                 </div>
                             </div>
                         </div>
@@ -677,6 +751,14 @@
                         </div>
                     </div>
                 </div>
+
+        <div class="portal-footer">LUNEXA Customer Portal &bull; Kendala belum selesai? Hubungi admin toko tempat Anda membeli.</div>
+    </div>
+
+    <div class="sticky-bar" id="sticky-bar">
+        <button type="button" class="sb-netflix" onclick="stickyOpenNetflix()"><i class="fas fa-play me-1"></i> Buka Netflix</button>
+        <button type="button" class="sb-claim" onclick="document.querySelector('.garansi-card').scrollIntoView({behavior:'smooth'})"><i class="fas fa-tools me-1"></i> Klaim Garansi</button>
+    </div>
 
     <!-- MODAL KONFIRMASI KLAIM GARANSI -->
     <div class="modal fade" id="confirmReplaceModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
@@ -862,7 +944,7 @@
                         <ul class="mb-1 ps-3 text-muted" style="font-size: 0.82rem;">
                             <li>Pastikan aplikasi TV Anda sudah menampilkan 8 digit kode angka baru.</li>
                             <li><b>Cara Logout / Reset TV:</b> Buka menu <i>Pengaturan Aplikasi Netflix TV</i> &rarr; Pilih <b>Keluar (Sign Out)</b> atau <b>Reset</b>. Atau buka <i>Pengaturan TV &rarr; Aplikasi &rarr; Netflix &rarr; Hapus Data & Cache</i>.</li>
-                            <li>Klik <b>"Buka Netflix Sekarang"</b> di bawah untuk memasukkan 8 digit kode TV baru.</li>
+                            <li>Klik <b>"Buka Netflix Sekarang"</b> di atas untuk memasukkan 8 digit kode TV baru.</li>
                         </ul>
                     </div>
 
@@ -872,7 +954,7 @@
                         <ul class="mb-1 ps-3 text-muted" style="font-size: 0.82rem;">
                             <li><b>Cara Hapus Data & Cache:</b> Buka <i>Pengaturan HP &rarr; Aplikasi (Apps) &rarr; Netflix &rarr; Penyimpanan (Storage)</i> &rarr; Klik <b>Hapus Data (Clear Data) & Hapus Cache</b>.</li>
                             <li>Atau klik opsi <b>Logout / Keluar</b> di profil aplikasi Netflix Anda.</li>
-                            <li>Klik <b>"Buka Netflix Sekarang"</b> di bawah untuk otomatis masuk akun baru.</li>
+                            <li>Klik <b>"Buka Netflix Sekarang"</b> di atas untuk otomatis masuk akun baru.</li>
                         </ul>
                     </div>
 
@@ -882,7 +964,7 @@
                         <ul class="mb-1 ps-3 text-muted" style="font-size: 0.82rem;">
                             <li><b>Cara Reset Aplikasi:</b> Buka <i>Pengaturan iPhone (Settings) &rarr; Scroll cari Netflix &rarr; Aktifkan tombol Reset</i>, lalu buka kembali aplikasi Netflix.</li>
                             <li>Atau Logout dari aplikasi Netflix di iPhone Anda.</li>
-                            <li>Klik <b>"Buka Netflix Sekarang"</b> di bawah.</li>
+                            <li>Klik <b>"Buka Netflix Sekarang"</b> di atas.</li>
                         </ul>
                     </div>
 
@@ -891,7 +973,7 @@
                         <div class="fw-bold text-dark mb-1"><i class="fas fa-laptop text-info me-1"></i> 4. Laptop / PC Browser:</div>
                         <ul class="mb-1 ps-3 text-muted" style="font-size: 0.82rem;">
                             <li>Buka link <a href="https://www.netflix.com/clearcookies" target="_blank" class="fw-bold text-decoration-underline text-warning">Bersihkan Cookies Netflix</a> ini untuk menghapus sesi lama.</li>
-                            <li>Klik <b>"Buka Netflix Sekarang"</b> di bawah ini.</li>
+                            <li>Klik <b>"Buka Netflix Sekarang"</b> di atas ini.</li>
                         </ul>
                     </div>
 
@@ -1013,7 +1095,20 @@
             document.getElementById('d_username').innerText = currentOrderData.username;
             document.getElementById('d_code').innerText = currentAccessCode;
             document.getElementById('d_plan').innerText = currentOrderData.plan;
-            document.getElementById('d_expired').innerText = currentOrderData.expired_at;
+            document.getElementById('hero-plan').innerText = currentOrderData.plan || '-';
+            const expDate = new Date(String(currentOrderData.expired_at || '').replace(' ', 'T'));
+            if (!isNaN(expDate)) {
+                const fmt = expDate.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+                const daysLeft = Math.ceil((expDate - new Date()) / 86400000);
+                document.getElementById('d_expired').innerText = fmt + (daysLeft > 0 ? ' (' + daysLeft + ' hari lagi)' : '');
+                document.getElementById('hero-warranty').innerText = daysLeft > 0 ? daysLeft + ' hari' : 'Habis';
+                document.getElementById('hero-warranty-s').innerText = 'Sampai ' + fmt;
+            } else {
+                document.getElementById('d_expired').innerText = currentOrderData.expired_at;
+            }
+            const slot = document.getElementById('hero-screen-slot');
+            const checkArea = document.getElementById('screen-check-area');
+            if (slot && checkArea && checkArea.parentElement !== slot) slot.appendChild(checkArea);
 
             const statusBadge = document.getElementById('d_status');
             const btnReplace = document.getElementById('btn-replace');
@@ -1032,7 +1127,9 @@
             }
             switchActiveDevice(initDev, false);
 
+            const heroTitle = document.getElementById('hero-title');
             if(currentOrderData.is_expired) {
+                if (heroTitle) heroTitle.innerText = 'Masa garansi sudah habis';
                 statusBadge.innerText = 'Expired';
                 statusBadge.className = 'badge-status badge-expired';
                 btnReplace.disabled = true;
@@ -1041,6 +1138,7 @@
                 activationExpired.style.display = 'block';
                 if(activationDead) activationDead.style.display = 'none';
             } else if (!currentOrderData.nftoken) {
+                if (heroTitle) heroTitle.innerText = 'Akun berkendala, silakan klaim garansi';
                 statusBadge.innerText = 'Kendala / Mati';
                 statusBadge.className = 'badge-status badge-expired';
                 btnReplace.disabled = false;
@@ -1049,6 +1147,7 @@
                 activationExpired.style.display = 'none';
                 if(activationDead) activationDead.style.display = 'block';
             } else {
+                if (heroTitle) heroTitle.innerText = 'Akun aktif, siap digunakan';
                 statusBadge.innerText = 'Aktif (Garansi)';
                 statusBadge.className = 'badge-status badge-active';
                 btnReplace.disabled = false;
@@ -1093,6 +1192,9 @@
                     devBadge.innerHTML = '<span class="badge bg-secondary text-white"><i class="fas fa-mobile-alt me-1"></i> HP / Android</span>';
                 }
             }
+
+            const heroDev = document.getElementById('hero-device');
+            if (heroDev) heroDev.innerText = dev === 'tv' ? 'Smart TV' : (dev === 'pc' ? 'PC / Laptop' : 'HP / Android');
 
             // Update tutorial instructions
             updateInstruction(dev);
@@ -1139,7 +1241,7 @@
                         <iframe width="100%" height="250" src="https://www.youtube.com/embed/g3KldOKKccc" title="Tutorial TV" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                     1. Pastikan aplikasi Netflix di TV sudah menampilkan 8 digit kode angka<br>
-                    2. Klik <b>"Buka Netflix Sekarang"</b> di bawah<br>
+                    2. Klik <b>"Buka Netflix Sekarang"</b> di atas<br>
                     3. Masukkan 8 digit kode yang tampil di layar TV Anda<br>
                     4. TV Anda akan otomatis login dan langsung siap digunakan<br>
                     5. Enjoy Netflix di Smart TV Anda!
@@ -1150,9 +1252,9 @@
                     <div style="margin-top: 10px; margin-bottom: 15px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
                         <iframe width="100%" height="220" src="https://www.youtube.com/embed/xfCPIX02qCg" title="Tutorial PC" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
-                    1. Klik tombol <b>"Buka Netflix Sekarang"</b> di bawah<br>
+                    1. Klik tombol <b>"Buka Netflix Sekarang"</b> di atas<br>
                     2. Browser Anda akan langsung diarahkan dan otomatis login<br>
-                    3. Jika muncul layar hitam, klik link <i>Bersihkan Cookies</i> di bawah terlebih dahulu<br>
+                    3. Jika muncul layar hitam, klik link <i>Bersihkan Cookies</i> di atas terlebih dahulu<br>
                     4. Enjoy Netflix di PC/Laptop Anda!
                 `;
             } else {
@@ -1162,7 +1264,7 @@
                         <iframe width="100%" height="300" src="https://www.youtube.com/embed/5t8lwHwzpko" title="Tutorial Mobile" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     </div>
                     1. Hapus data/cache aplikasi Netflix HP atau buka ulang aplikasi<br>
-                    2. Klik tombol <b>"Buka Netflix Sekarang"</b> di bawah<br>
+                    2. Klik tombol <b>"Buka Netflix Sekarang"</b> di atas<br>
                     3. Pada halaman Netflix web, klik tombol <b>"Open App"</b><br>
                     4. Aplikasi Netflix akan otomatis terbuka dan langsung login<br>
                     5. Enjoy Netflix di HP Anda!
@@ -1203,7 +1305,13 @@
                     body: JSON.stringify({ access_code: currentAccessCode })
                 });
                 const data = await response.json();
-                
+
+                if (data.ok && data.active_now !== null && data.active_now !== undefined && data.max_streams_num) {
+                    const hv = document.getElementById('hero-screen-v');
+                    const hs = document.getElementById('hero-screen-s');
+                    if (hv) hv.innerText = data.active_now + ' dari ' + data.max_streams_num + ' layar';
+                    if (hs) hs.innerText = data.active_now >= data.max_streams_num ? 'Layar penuh, tunggu dulu.' : 'Sisa ' + (data.max_streams_num - data.active_now) + ' slot, aman buat buka.';
+                }
                 if (data.ok) {
                     const usedNum = (data.used_users === null || data.used_users === undefined) ? null : Number(data.used_users);
                     let maxNum = (data.max_streams_num === null || data.max_streams_num === undefined) ? null : Number(data.max_streams_num);
@@ -1216,7 +1324,7 @@
                         ? `<div style="font-size: 0.72rem; margin-bottom: 8px; opacity: 0.85;">${activeDevices.map(d => `<div><i class="fas fa-play-circle me-1"></i> ${d.name || 'Device'}${d.profile && d.profile !== 'Unknown' ? ' &bull; Profil ' + d.profile : ''}${d.minutes_ago !== null && d.minutes_ago !== undefined ? ' &bull; aktif ' + d.minutes_ago + ' mnt lalu' : ''}</div>`).join('')}</div>`
                         : '';
                     const usageLine = (activeNow !== null && maxNum)
-                        ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Lagi nonton sekarang <b>${activeNow} dari ${maxNum} layar</b>${activeNow >= maxNum ? ' &bull; <b>Layar penuh, tunggu dulu</b>' : ' &bull; Sisa <b>' + (maxNum - activeNow) + ' slot</b>, aman buat buka'} &bull; Risiko: <b>${riskTxt}</b></div>` + deviceList
+                        ? `<div class="screen-stat-big">${activeNow} <span style="font-size:1rem; font-weight:700;">dari ${maxNum} layar lagi nonton</span></div><div style="font-size: 0.82rem; margin: 4px 0 8px;">${activeNow >= maxNum ? '<b>Layar penuh, tunggu dulu sebelum buka.</b>' : 'Sisa <b>' + (maxNum - activeNow) + ' slot</b>, aman buat buka sekarang.'} Risiko screen limit: <b>${riskTxt}</b> &bull; Dicek ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})} WIB</div>` + deviceList
                         : ((usedNum !== null && maxNum)
                         ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Terpakai <b>${usedNum} dari ${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>`
                         : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : ''));
@@ -1257,13 +1365,6 @@
                                     Sesi akun terverifikasi normal dan siap digunakan untuk menonton.
                                 </div>
                                 ${usageLine}
-                                <div class="p-2 rounded border text-start mb-2" style="background: #ffffff; font-size: 0.73rem; color: #555; line-height: 1.35;">
-                                    <i class="fas fa-info-circle text-primary me-1"></i> <b>Muncul 'Layar Penuh' di TV / HP Anda?</b><br>
-                                    Jika saat memutar film muncul peringatan limit layar karena profil lain sedang menonton, Anda dapat langsung menekan tombol di bawah untuk ganti akun baru bebas limit.
-                                </div>
-                                <button onclick="claimWarrantyWithReason('screen_limit')" class="btn btn-sm btn-outline-primary w-100 fw-bold py-1 shadow-sm" style="font-size: 0.78rem; border-radius: 6px;">
-                                    <i class="fas fa-sync-alt me-1"></i> Ganti ke Akun Bebas Screen Limit
-                                </button>
                             </div>
                         `;
                     } else {
@@ -1313,6 +1414,12 @@
             }
         }
 
+        function stickyOpenNetflix() {
+            const btn = document.getElementById('btn-open-netflix');
+            if (btn && btn.href && !btn.href.endsWith('#')) { btn.click(); }
+            else { document.querySelector('.link-aktivasi-card').scrollIntoView({behavior:'smooth'}); }
+        }
+
         function copyLink() {
             if(!currentOrderData || !currentOrderData.nftoken) return;
             const path = currentActiveDevice === "tv" ? "tv2" : (currentActiveDevice === "pc" ? "browse" : "unsupported");
@@ -1360,7 +1467,13 @@
         }
 
         function claimWarranty(reasonOverride = null) {
-            pendingSelectedReason = reasonOverride || document.querySelector('input[name="replace_reason"]:checked')?.value || 'logout';
+            const chosenReason = reasonOverride || document.querySelector('input[name="replace_reason"]:checked')?.value;
+            if (!chosenReason) {
+                showAlert('replace-alert', 'Pilih dulu kendala yang Anda alami, lalu klik tombol klaim lagi.', 'warning');
+                document.querySelector('.garansi-card').scrollIntoView({behavior:'smooth'});
+                return;
+            }
+            pendingSelectedReason = chosenReason;
             
             const reasonBadges = {
                 'logout': '<i class="fas fa-key me-1"></i> Ter-logout / Incorrect Password / Suspend',
