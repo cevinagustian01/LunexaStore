@@ -331,6 +331,27 @@
 </head>
 <body>
 
+    <!-- SPLASH AUTO-LOGIN (muncul saat kode tersimpan, biar tidak balik ke form kode) -->
+    <div id="auto-login-splash" class="glass-card text-center" style="display: none;">
+        <h1 class="brand-title">LUNEXA</h1>
+        <p class="subtitle">Customer Portal & Layanan</p>
+        <div class="spinner-border text-primary my-3" role="status"></div>
+        <div class="text-muted small">Memuat portal Anda...</div>
+    </div>
+    <script>
+        // Jalan sebelum halaman selesai dirender. Kalau ada kode tersimpan
+        // atau parameter code, sembunyikan form kode dan tampilkan splash.
+        (function () {
+            try {
+                var hasCode = new URLSearchParams(window.location.search).get('code') || localStorage.getItem('lunexa_access_code');
+                if (hasCode) {
+                    document.getElementById('auto-login-splash').style.display = 'block';
+                    document.write('<style>#login-screen{display:none !important;}</style>');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- LOGIN SCREEN -->
     <div id="login-screen" class="glass-card">
         <h1 class="brand-title">LUNEXA</h1>
@@ -969,9 +990,13 @@
                     renderDashboard();
                 } else {
                     try { localStorage.removeItem('lunexa_access_code'); } catch (e) {}
+                    document.getElementById('auto-login-splash').style.display = 'none';
+                    document.getElementById('login-screen').style.setProperty('display', 'block', 'important');
                     showAlert('login-alert', data.error || 'Gagal memuat data pesanan.', 'danger');
                 }
             } catch (err) {
+                document.getElementById('auto-login-splash').style.display = 'none';
+                document.getElementById('login-screen').style.setProperty('display', 'block', 'important');
                 showAlert('login-alert', 'Terjadi kesalahan koneksi. Coba lagi.', 'danger');
             } finally {
                 setLoading('btn-login', 'login-text', 'login-spinner', false);
@@ -981,6 +1006,7 @@
         function renderDashboard() {
             // Hide login, show dashboard
             document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('auto-login-splash').style.display = 'none';
             document.getElementById('dashboard-screen').style.display = 'block';
 
             // Fill info
@@ -1272,7 +1298,8 @@
             currentAccessCode = "";
             try { localStorage.removeItem('lunexa_access_code'); } catch (e) {}
             document.getElementById('access_code').value = '';
-            document.getElementById('login-screen').style.display = 'block';
+            document.getElementById('auto-login-splash').style.display = 'none';
+            document.getElementById('login-screen').style.setProperty('display', 'block', 'important');
             document.getElementById('dashboard-screen').style.display = 'none';
         }
 
