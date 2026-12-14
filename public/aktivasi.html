@@ -539,21 +539,12 @@
 
                         <!-- UTILITY BUTTONS (SIDE BY SIDE) -->
                         <div class="row g-2 mb-3">
-                            <div class="col-6">
+                            <div class="col-12">
                                 <button onclick="copyLink(); sendLog('copy')" class="btn-outline-brand w-100" style="padding: 10px 8px; font-size: 0.84rem; border-radius: 12px;">
                                     <i class="fas fa-copy me-1"></i> Salin Link
                                 </button>
                             </div>
-                            <div class="col-6">
-                                <button id="btn-check-screen" onclick="checkScreenLimitManual()" class="btn-outline-brand w-100" style="padding: 10px 8px; font-size: 0.84rem; border-radius: 12px;">
-                                    <span id="check-screen-text"><i class="fas fa-search me-1"></i> Cek Status Layar</span>
-                                    <div id="check-screen-spinner" class="spinner-border spinner-border-sm" role="status" style="display: none;"></div>
-                                </button>
-                            </div>
                         </div>
-
-                        <!-- HASIL CEK SCREEN LIMIT -->
-                        <div id="screen-check-result" class="mb-3" style="display: none;"></div>
 
                         <!-- KIAT COOKIES -->
                         <div class="p-2 px-3 rounded mb-3" style="background-color: #fffaf0; border: 1px dashed #f39c12; font-size: 0.8rem; color: #d35400;">
@@ -566,6 +557,15 @@
                     </div>
                     <div id="activation-dead" class="alert alert-warning mt-3 mb-0" style="display:none;">
                         <i class="fas fa-exclamation-triangle me-2"></i> Akun ini terdeteksi tidak aktif/berkendala. Silakan klik tombol <b>Ganti Akun Sekarang</b> di sebelah untuk mendapatkan akun baru.
+                    </div>
+
+                    <!-- CEK STATUS LAYAR (selalu tampil selama garansi aktif, termasuk akun kendala) -->
+                    <div id="screen-check-area" class="mt-3">
+                        <button id="btn-check-screen" onclick="checkScreenLimitManual()" class="btn-outline-brand w-100" style="padding: 10px 8px; font-size: 0.84rem; border-radius: 12px;">
+                            <span id="check-screen-text"><i class="fas fa-search me-1"></i> Cek Status Layar</span>
+                            <div id="check-screen-spinner" class="spinner-border spinner-border-sm" role="status" style="display: none;"></div>
+                        </button>
+                        <div id="screen-check-result" class="mt-2" style="display: none;"></div>
                     </div>
 
                     <!-- PANDUAN AKTIVASI & VIDEO SESUAI PERANGKAT -->
@@ -982,6 +982,7 @@
             const activationArea = document.getElementById('activation-area');
             const activationExpired = document.getElementById('activation-expired');
             const activationDead = document.getElementById('activation-dead');
+            const screenCheckArea = document.getElementById('screen-check-area');
 
             // Detect initial device from order
             let initDev = (currentOrderData.active_device || "").toLowerCase();
@@ -998,6 +999,7 @@
                 statusBadge.className = 'badge-status badge-expired';
                 btnReplace.disabled = true;
                 activationArea.style.display = 'none';
+                if(screenCheckArea) screenCheckArea.style.display = 'none';
                 activationExpired.style.display = 'block';
                 if(activationDead) activationDead.style.display = 'none';
             } else if (!currentOrderData.nftoken) {
@@ -1005,6 +1007,7 @@
                 statusBadge.className = 'badge-status badge-expired';
                 btnReplace.disabled = false;
                 activationArea.style.display = 'none';
+                if(screenCheckArea) screenCheckArea.style.display = 'block';
                 activationExpired.style.display = 'none';
                 if(activationDead) activationDead.style.display = 'block';
             } else {
@@ -1012,6 +1015,7 @@
                 statusBadge.className = 'badge-status badge-active';
                 btnReplace.disabled = false;
                 activationArea.style.display = 'block';
+                if(screenCheckArea) screenCheckArea.style.display = 'block';
                 activationExpired.style.display = 'none';
                 if(activationDead) activationDead.style.display = 'none';
             }
@@ -1163,6 +1167,14 @@
                 const data = await response.json();
                 
                 if (data.ok) {
+                    const usedNum = (data.used_users === null || data.used_users === undefined) ? null : Number(data.used_users);
+                    let maxNum = (data.max_streams_num === null || data.max_streams_num === undefined) ? null : Number(data.max_streams_num);
+                    if (!maxNum && data.max_streams) { const m = String(data.max_streams).match(/(\d+)/); if (m) maxNum = Number(m[1]); }
+                    const riskMap = { HIGH: 'Tinggi', MEDIUM: 'Sedang', LOW: 'Rendah', UNKNOWN: 'Tidak diketahui' };
+                    const riskTxt = riskMap[String(data.risk_level || 'UNKNOWN').toUpperCase()] || 'Tidak diketahui';
+                    const usageLine = (usedNum !== null && maxNum)
+                        ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Terpakai <b>${usedNum} dari ${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>`
+                        : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : '');
                     if (data.is_dead) {
                         resEl.innerHTML = `
                             <div class="screen-result-box border border-danger-subtle" style="background: #fff5f5; color: #b91c1c;">
@@ -1182,6 +1194,7 @@
                                 <div style="font-size: 0.76rem; color: #7f1d1d; margin-bottom: 8px;">
                                     Profil lain sedang menonton di akun ini sehingga memicu batas maksimal layar Netflix (Too Many Devices).
                                 </div>
+                                ${usageLine}
                                 <button onclick="claimWarrantyWithReason('screen_limit')" class="btn btn-sm btn-danger w-100 fw-bold py-1 shadow-sm" style="font-size: 0.78rem; border-radius: 6px;">
                                     <i class="fas fa-sync-alt me-1"></i> Ganti Akun Bebas Limit Sekarang
                                 </button>
@@ -1198,6 +1211,7 @@
                                 <div style="font-size: 0.76rem; color: #15803d; line-height: 1.4; margin-bottom: 6px;">
                                     Sesi akun terverifikasi normal dan siap digunakan untuk menonton.
                                 </div>
+                                ${usageLine}
                                 <div class="p-2 rounded border text-start mb-2" style="background: #ffffff; font-size: 0.73rem; color: #555; line-height: 1.35;">
                                     <i class="fas fa-info-circle text-primary me-1"></i> <b>Muncul 'Layar Penuh' di TV / HP Anda?</b><br>
                                     Jika saat memutar film muncul peringatan limit layar karena profil lain sedang menonton, Anda dapat langsung menekan tombol di bawah untuk ganti akun baru bebas limit.
