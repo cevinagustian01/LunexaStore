@@ -1458,6 +1458,11 @@
 
             const heroDev = document.getElementById('hero-device');
             if (heroDev) heroDev.innerText = dev === 'tv' ? 'Smart TV' : (dev === 'pc' ? 'PC / Laptop' : 'HP / Android');
+            const heroPlan = document.getElementById('hero-plan');
+            if (heroPlan && currentOrderData && currentOrderData.plan) {
+                const basePlan = String(currentOrderData.plan).replace(/\s*(Mobile|PC\/Laptop|TV)\s*$/i, '').trim() || 'Premium';
+                heroPlan.innerText = basePlan + ' ' + (dev === 'tv' ? 'TV' : (dev === 'pc' ? 'PC/Laptop' : 'Mobile'));
+            }
 
             // Update tutorial instructions
             updateInstruction(dev);
@@ -1484,6 +1489,8 @@
                         if (res.plan) {
                             currentOrderData.plan = res.plan;
                             document.getElementById('d_plan').innerText = res.plan;
+                            const hp = document.getElementById('hero-plan');
+                            if (hp) hp.innerText = res.plan;
                         }
                         setTimeout(() => { if (ind) ind.style.display = 'none'; }, 2000);
                     }
