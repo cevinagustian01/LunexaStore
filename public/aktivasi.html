@@ -651,6 +651,18 @@
         .info-order-card .action-title::before { content:'3'; }
         .faq-card .action-title::before { content:'?'; }
         .btn,.btn-brand { min-height:52px; }
+    
+        /* ===== PERBAIKAN MODAL MACET 2026-12-16 =====
+           Modal harus selalu di atas backdrop, sticky bar di bawah backdrop.
+           Sebelumnya sticky bar z-index 1050 sama dengan backdrop Bootstrap,
+           dan backdrop sisa dari modal sebelumnya bisa menutupi modal aktif
+           sehingga modal tampil pudar dan tombolnya tidak bisa diklik. */
+        .modal { z-index: 1070 !important; }
+        .modal-backdrop { z-index: 1060 !important; }
+        .sticky-bar { z-index: 1040 !important; }
+        .modal.show { opacity: 1 !important; }
+        .modal .modal-dialog { pointer-events: auto; }
+        body.modal-open .sticky-bar { display: none !important; }
     </style>
 </head>
 <body>
@@ -1305,6 +1317,23 @@
         let fallbackModalInstance = null;
         let confirmModalInstance = null;
         let diagModalInstance = null;
+
+        // Bersihkan backdrop sisa kalau tidak ada modal yang sedang tampil.
+        // Backdrop sisa inilah yang menutupi layar dan membuat tombol modal
+        // tidak bisa diklik pada laporan customer 2026-12-16.
+        function cleanupStrayBackdrops() {
+            try {
+                if (!document.querySelector('.modal.show')) {
+                    document.querySelectorAll('.modal-backdrop').forEach(function (el) { el.remove(); });
+                    document.body.classList.remove('modal-open');
+                    document.body.style.removeProperty('overflow');
+                    document.body.style.removeProperty('padding-right');
+                }
+            } catch (e) {}
+        }
+        document.addEventListener('hidden.bs.modal', function () {
+            setTimeout(cleanupStrayBackdrops, 60);
+        });
         let pendingSelectedReason = 'logout';
 
         async function login() {
@@ -1777,6 +1806,7 @@
             if(diagBadgeEl) diagBadgeEl.innerHTML = reasonBadgeHtml;
 
             try {
+                cleanupStrayBackdrops();
                 if(!confirmModalInstance) {
                     confirmModalInstance = new bootstrap.Modal(document.getElementById('confirmReplaceModal'));
                 }
@@ -1792,7 +1822,7 @@
             }
             setTimeout(() => {
                 try {
-                    let instModal = new bootstrap.Modal(document.getElementById('replaceInstructionModal'));
+                    let instModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('replaceInstructionModal'));
                     instModal.show();
                 } catch(e) {}
             }, 300);
@@ -1808,6 +1838,11 @@
         async function executeClaimWarranty(forceFallback = false, fallbackPlan = null) {
             if(confirmModalInstance) {
                 try { confirmModalInstance.hide(); } catch(e) {}
+                // Beri waktu transisi tutup selesai dan backdrop lama hilang
+                // sebelum modal diagnostik dibuka, supaya backdrop tidak
+                // bertumpuk di atas modal yang aktif.
+                await new Promise(function (resolve) { setTimeout(resolve, 420); });
+                cleanupStrayBackdrops();
             }
             
             const selectedReason = pendingSelectedReason;
@@ -1884,10 +1919,13 @@
                 }
             }, 250);
 
+            const replaceAbort = new AbortController();
+            const replaceTimeout = setTimeout(function () { replaceAbort.abort(); }, 120000);
             try {
                 const response = await fetch('/api/replace', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
+                    signal: replaceAbort.signal,
                     body: JSON.stringify({
                         access_code: currentAccessCode,
                         reason: selectedReason,
@@ -1896,6 +1934,7 @@
                         allow_standard_fallback: forceFallback
                     })
                 });
+                clearTimeout(replaceTimeout);
                 
                 const data = await response.json();
                 clearInterval(progressInterval);
@@ -1954,11 +1993,17 @@
                 }, 600);
 
             } catch (err) {
+                clearTimeout(replaceTimeout);
                 clearInterval(progressInterval);
                 document.getElementById('diag-loading-view').style.display = 'none';
                 document.getElementById('diag-error-view').style.display = 'block';
-                document.getElementById('diag-error-msg').innerText = 'Terjadi kesalahan jaringan. Silakan periksa koneksi dan coba lagi.';
-                showAlert('replace-alert', '❌ Terjadi kesalahan jaringan. Silakan coba lagi.', 'danger');
+                if (err && err.name === 'AbortError') {
+                    document.getElementById('diag-error-msg').innerText = 'Prosesnya lebih lama dari biasanya dan akun Anda mungkin sudah terganti di server. Tutup pesan ini lalu refresh halaman untuk melihat status terbaru. Jangan klaim ulang dulu sebelum refresh.';
+                    showAlert('replace-alert', 'Proses klaim lebih lama dari biasanya. Refresh halaman untuk melihat status terbaru sebelum mencoba lagi.', 'warning');
+                } else {
+                    document.getElementById('diag-error-msg').innerText = 'Terjadi kesalahan jaringan. Silakan periksa koneksi dan coba lagi.';
+                    showAlert('replace-alert', '❌ Terjadi kesalahan jaringan. Silakan coba lagi.', 'danger');
+                }
             } finally {
                 setLoading('btn-replace', 'replace-text', 'replace-spinner', false);
             }
