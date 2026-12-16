@@ -725,9 +725,9 @@
             <div class="hero-title" id="hero-title">Memuat status akun...</div>
             <div class="hero-stats">
                 <div class="hero-stat wide">
-                    <div class="k">Layar Sekarang</div>
+                    <div class="k">Device Aktif 2 Jam Terakhir</div>
                     <div class="v" id="hero-screen-v">Belum dicek</div>
-                    <div class="s" id="hero-screen-s">Periksa dulu sebelum menonton supaya tidak terkena layar penuh.</div>
+                    <div class="s" id="hero-screen-s">Netflix tidak menyediakan angka penonton live, jadi slot kosong tidak bisa dijamin.</div>
                 </div>
                 <div class="hero-stat">
                     <div class="k">Paket</div>
@@ -975,7 +975,7 @@
                             </h2>
                             <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    Peringatan <b>"Too Many Devices"</b> terjadi jika profil lain sedang menonton di batas maksimal. Cek dulu status layar di kartu status di atas. Kalau layarnya lagi penuh, tunggu sebentar lalu coba lagi. Kalau terus penuh, klaim garansi dengan kendala Layar Penuh.
+                                    Peringatan <b>"Too Many Devices"</b> terjadi jika batas maksimal layar akun sudah tercapai. Cek dulu device aktif 2 jam terakhir di kartu status di atas. Kalau muncul pesan itu, tunggu 5 sampai 10 menit lalu coba lagi. Kalau terus penuh, klaim garansi dengan kendala Layar Penuh.
                                 </div>
                             </div>
                         </div>
@@ -1159,8 +1159,8 @@
                             <div class="d-flex align-items-center gap-2 text-start">
                                 <i class="fas fa-shield-alt text-success fs-5"></i>
                                 <div>
-                                    <div class="fw-bold" style="font-size: 0.84rem; color: #166534;">Terverifikasi Bebas Limit Layar</div>
-                                    <div style="font-size: 0.72rem; color: #15803d;">Anti-screen limit • Bebas iklan • Region aman</div>
+                                    <div class="fw-bold" style="font-size: 0.84rem; color: #166534;">Akun Baru Sudah Dicek Device Aktifnya</div>
+                                    <div style="font-size: 0.72rem; color: #15803d;">Device aktif dicek 2 jam terakhir • Bebas iklan</div>
                                 </div>
                             </div>
                             <span class="badge bg-success" style="font-size: 0.7rem; font-weight: 600;">READY</span>
@@ -1643,8 +1643,8 @@
                 if (data.ok && data.active_now !== null && data.active_now !== undefined && data.max_streams_num) {
                     const hv = document.getElementById('hero-screen-v');
                     const hs = document.getElementById('hero-screen-s');
-                    if (hv) hv.innerText = data.active_now + ' dari ' + data.max_streams_num + ' layar';
-                    if (hs) hs.innerText = data.active_now >= data.max_streams_num ? 'Layar penuh, tunggu dulu.' : 'Sisa ' + (data.max_streams_num - data.active_now) + ' slot, aman untuk dibuka.';
+                    if (hv) hv.innerText = data.active_now + ' device dari kapasitas ' + data.max_streams_num + ' layar';
+                    if (hs) hs.innerText = data.active_now >= data.max_streams_num ? 'Risiko layar penuh tinggi. Netflix tidak menyediakan angka penonton live, jadi slot kosong tidak bisa dijamin.' : 'Netflix tidak menyediakan angka penonton live, jadi slot kosong tidak bisa dijamin.';
                 }
                 if (data.ok) {
                     const usedNum = (data.used_users === null || data.used_users === undefined) ? null : Number(data.used_users);
@@ -1653,20 +1653,20 @@
                     const riskMap = { HIGH: 'Tinggi', MEDIUM: 'Sedang', LOW: 'Rendah', UNKNOWN: 'Tidak diketahui' };
                     const riskTxt = riskMap[String(data.risk_level || 'UNKNOWN').toUpperCase()] || 'Tidak diketahui';
                     const activeNow = (data.active_now === null || data.active_now === undefined) ? null : Number(data.active_now);
-                    const activeDevices = Array.isArray(data.active_devices) ? data.active_devices.filter(d => d && d.active) : [];
+                    const activeDevices = Array.isArray(data.active_devices) ? data.active_devices.filter(d => d && d.minutes_ago !== null && d.minutes_ago !== undefined) : [];
                     const deviceList = activeDevices.length
-                        ? `<div style="font-size: 0.72rem; margin-bottom: 8px; opacity: 0.85;">${activeDevices.map(d => `<div><i class="fas fa-play-circle me-1"></i> ${d.name || 'Device'}${d.profile && d.profile !== 'Unknown' ? ' &bull; Profil ' + d.profile : ''}${d.minutes_ago !== null && d.minutes_ago !== undefined ? ' &bull; aktif ' + d.minutes_ago + ' mnt lalu' : ''}</div>`).join('')}</div>`
+                        ? `<div style="font-size: 0.72rem; margin-bottom: 8px; opacity: 0.85;">${activeDevices.map(d => `<div><i class="fas fa-play-circle me-1"></i> ${d.name || 'Device'}${d.profile && d.profile !== 'Unknown' ? ' &bull; Profil ' + d.profile : ''}${d.minutes_ago !== null && d.minutes_ago !== undefined ? ' &bull; terakhir aktif ' + d.minutes_ago + ' menit lalu' : ''}</div>`).join('')}</div>`
                         : '';
                     const usageLine = (activeNow !== null && maxNum)
-                        ? `<div class="screen-stat-big">${activeNow} <span style="font-size:1rem; font-weight:700;">dari ${maxNum} layar sedang menonton</span></div><div style="font-size: 0.82rem; margin: 4px 0 8px;">${activeNow >= maxNum ? '<b>Layar penuh, tunggu dulu sebelum membuka.</b>' : 'Sisa <b>' + (maxNum - activeNow) + ' slot</b>, aman untuk dibuka sekarang.'} Risiko screen limit: <b>${riskTxt}</b> &bull; Dicek ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})} WIB</div>` + deviceList
+                        ? `<div class="screen-stat-big">${activeNow} <span style="font-size:1rem; font-weight:700;">device aktif dalam 2 jam terakhir dari kapasitas ${maxNum} layar</span></div><div style="font-size: 0.82rem; margin: 4px 0 8px;">Risiko screen limit: <b>${riskTxt}</b> &bull; Dicek ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})} WIB</div><div style="font-size: 0.78rem; margin: 0 0 8px; opacity: 0.9;">Netflix tidak menyediakan angka penonton live, jadi slot kosong tidak bisa dijamin dari cek ini.</div>` + (deviceList || '<div style="font-size: 0.78rem; margin-bottom: 8px; opacity: 0.85;">Tidak ada device yang tercatat aktif belakangan ini.</div>')
                         : ((usedNum !== null && maxNum)
-                        ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Terpakai <b>${usedNum} dari ${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>`
+                        ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> dan data device Netflix tidak terbaca. Risiko screen limit: <b>${riskTxt}</b>. Netflix tidak menyediakan angka penonton live, jadi slot kosong tidak bisa dijamin.</div>`
                         : (maxNum ? `<div style="font-size: 0.76rem; margin-bottom: 8px;"><i class="fas fa-tv me-1"></i> Kapasitas akun <b>${maxNum} layar</b> &bull; Risiko screen limit: <b>${riskTxt}</b></div>` : ''));
 
                     const rowOk = (label, val, ok) => `<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(128,128,128,.18);font-size:.82rem;"><span style="opacity:.75;">${label}</span><b style="text-align:right;">${ok===true?'\u2713 ':ok===false?'\u2715 ':''}${val}</b></div>`;
                     const statusRows = `<div style="margin-top:10px;text-align:left;">`
                         + rowOk('Sesi login', data.is_dead ? 'Ter-logout' : 'Aktif', !data.is_dead)
-                        + rowOk('Layar', data.is_dead ? 'Tidak bisa dicek' : (data.screen_limit ? 'Penuh' : 'Ada slot kosong'), data.is_dead ? null : !data.screen_limit)
+                        + rowOk('Layar', data.is_dead ? 'Tidak bisa dicek' : (data.screen_limit ? 'Risiko penuh tinggi' : 'Slot kosong tidak bisa dijamin'), data.is_dead ? null : !data.screen_limit)
                         + rowOk('Paket iklan', data.has_ads===null||data.has_ads===undefined ? 'Tidak terbaca' : (data.has_ads ? 'Ya, ada iklan' : 'Tidak ada iklan'), data.has_ads===null||data.has_ads===undefined ? null : !data.has_ads)
                         + rowOk('PIN profil', data.has_pin===null||data.has_pin===undefined ? 'Tidak terbaca' : (data.has_pin ? 'Semua profil terkunci' : 'Ada profil bebas'), data.has_pin===null||data.has_pin===undefined ? null : !data.has_pin)
                         + (data.country ? rowOk('Negara akun', data.country, null) : '')
@@ -1688,14 +1688,14 @@
                     } else if (data.screen_limit) {
                         resEl.innerHTML = `
                             <div class="screen-result-box border border-danger-subtle" style="background: #fff5f5; color: #b91c1c;">
-                                <div class="fw-bold mb-1"><i class="fas fa-tv me-1 text-danger"></i> Layar Penuh (Screen Limit) Terdeteksi!</div>
+                                <div class="fw-bold mb-1"><i class="fas fa-tv me-1 text-danger"></i> Risiko Layar Penuh Tinggi</div>
                                 <div style="font-size: 0.76rem; color: #7f1d1d; margin-bottom: 8px;">
-                                    Profil lain sedang menonton di akun ini sehingga memicu batas maksimal layar Netflix (Too Many Devices).
+                                    Device aktif dalam 2 jam terakhir sudah mencapai kapasitas layar akun ini. Kalau muncul pesan terlalu banyak device, tunggu 5 sampai 10 menit lalu coba lagi, atau klaim garansi dengan kendala Layar Penuh.
                                 </div>
                                 ${usageLine}
                                 ${statusRows}
                                 <button onclick="claimWarrantyWithReason('screen_limit')" class="btn btn-sm btn-danger w-100 fw-bold py-1 shadow-sm" style="font-size: 0.78rem; border-radius: 6px;">
-                                    <i class="fas fa-sync-alt me-1"></i> Ganti Akun Bebas Limit Sekarang
+                                    <i class="fas fa-sync-alt me-1"></i> Ganti Akun Sekarang
                                 </button>
                             </div>
                         `;
@@ -1708,7 +1708,7 @@
                                     <span class="badge bg-success text-white" style="font-size: 0.7rem; font-weight: 600;">${maxStr}</span>
                                 </div>
                                 <div style="font-size: 0.8rem; color: #a7d7bc; line-height: 1.4; margin-bottom: 6px;">
-                                    Sesi akun terverifikasi normal dan siap digunakan untuk menonton.
+                                    Sesi akun terverifikasi normal. Angka device di bawah adalah aktivitas 2 jam terakhir, bukan penonton live.
                                 </div>
                                 ${usageLine}
                                 ${statusRows}
@@ -2214,7 +2214,7 @@
     (function(){
         var hero = document.querySelector('.hero-card');
         if (!hero || document.querySelector('.marquee')) return;
-        var items = 'LUNEXA <b>\u2022</b> NETFLIX PREMIUM <b>\u2022</b> AKTIVASI INSTAN <b>\u2022</b> GARANSI PENUH <b>\u2022</b> CEK LAYAR REALTIME <b>\u2022</b> ';
+        var items = 'LUNEXA <b>\u2022</b> NETFLIX PREMIUM <b>\u2022</b> AKTIVASI INSTAN <b>\u2022</b> GARANSI PENUH <b>\u2022</b> CEK DEVICE AKTIF <b>\u2022</b> ';
         var m = document.createElement('div');
         m.className = 'marquee'; m.setAttribute('aria-hidden','true');
         m.innerHTML = '<div class="marquee-track"><span>'+items.repeat(3)+'</span><span>'+items.repeat(3)+'</span></div>';
