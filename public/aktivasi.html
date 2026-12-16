@@ -656,7 +656,11 @@
            Modal harus selalu di atas backdrop, sticky bar di bawah backdrop.
            Sebelumnya sticky bar z-index 1050 sama dengan backdrop Bootstrap,
            dan backdrop sisa dari modal sebelumnya bisa menutupi modal aktif
-           sehingga modal tampil pudar dan tombolnya tidak bisa diklik. */
+           sehingga modal tampil pudar dan tombolnya tidak bisa diklik.
+           Patch kedua, modal juga dipindah jadi anak langsung body lewat
+           relocateModalsToBody karena z-index modal terperangkap di
+           stacking context #dashboard-screen yang z-index-nya cuma 1,
+           sedangkan backdrop di level body tetap menutupi modal. */
         .modal { z-index: 1070 !important; }
         .modal-backdrop { z-index: 1060 !important; }
         .sticky-bar { z-index: 1040 !important; }
@@ -1317,6 +1321,22 @@
         let fallbackModalInstance = null;
         let confirmModalInstance = null;
         let diagModalInstance = null;
+
+        // Pindahkan semua modal menjadi anak langsung body sebelum modal
+        // pertama dibuka. Modal di HTML berada di dalam #dashboard-screen
+        // yang position relative z-index 1, sehingga z-index modal 1070
+        // terperangkap di stacking context dashboard. Backdrop Bootstrap
+        // ditempel di level body z-index 1060 dan akhirnya menutupi modal,
+        // modal tampil pudar dan tombolnya tidak bisa diklik.
+        (function relocateModalsToBody() {
+            try {
+                document.querySelectorAll('.modal').forEach(function (modalEl) {
+                    if (modalEl.parentElement !== document.body) {
+                        document.body.appendChild(modalEl);
+                    }
+                });
+            } catch (e) {}
+        })();
 
         // Bersihkan backdrop sisa kalau tidak ada modal yang sedang tampil.
         // Backdrop sisa inilah yang menutupi layar dan membuat tombol modal
