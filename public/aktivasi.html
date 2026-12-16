@@ -1064,6 +1064,10 @@
                         <i class="fas fa-shield-alt text-success me-1"></i> <b>Sistem Garansi Otomatis:</b><br>
                         Server kami akan memvalidasi secara instan dan memberikan <b>akun pengganti baru yang BELUM PERNAH Anda dapatkan</b> sebelumnya.
                     </div>
+
+                    <div id="confirm-logout-warning" class="p-3 mb-2 rounded text-start" style="display: none; background: #fff8e6; border: 1px dashed #f0c75e; color: #8a6d1a; font-size: 0.83rem;">
+                        <i class="fas fa-exclamation-triangle me-1"></i> <b>Penting sebelum klaim.</b> Akun Anda akan dicek server dulu. Kalau akun masih aktif, klaim dengan alasan Ter-logout akan ditolak. Sebelum klaim, coba klik <a href="https://www.netflix.com/clearcookies" target="_blank" rel="noopener" style="color: #b7791f; font-weight: bold; text-decoration: underline;">Bersihkan Cookies Netflix</a> lalu klik <b>Buka Netflix Sekarang</b> sekali lagi. Kalau tetap ter-logout, baru lanjut klaim di sini.
+                    </div>
                 </div>
                 <div class="modal-footer bg-light border-0 justify-content-between">
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-3 fw-bold" data-bs-dismiss="modal" style="font-size: 0.85rem;">Batal</button>
@@ -1189,6 +1193,12 @@
                         <p class="text-muted small mb-3" id="diag-error-msg">
                             Terjadi kendala saat memproses penggantian akun.
                         </p>
+                        <div id="diag-live-guide" class="p-3 mb-3 rounded text-start" style="display: none; background: #fff8e6; border: 1px dashed #f0c75e; color: #8a6d1a; font-size: 0.83rem;">
+                            <i class="fas fa-exclamation-triangle me-1"></i> <b>Coba langkah ini dulu.</b><br>
+                            1. Klik <a href="https://www.netflix.com/clearcookies" target="_blank" rel="noopener" style="color: #b7791f; font-weight: bold; text-decoration: underline;">Bersihkan Cookies Netflix</a> untuk menghapus sesi lama di browser Anda.<br>
+                            2. Tutup pesan ini lalu klik <b>Buka Netflix Sekarang</b> sekali lagi.<br>
+                            3. Kalau tetap gagal masuk, klaim lagi dengan alasan <b>Layar Penuh</b>.
+                        </div>
                         <button type="button" class="btn btn-secondary w-100 py-2 fw-semibold" data-bs-dismiss="modal" style="border-radius: 10px; font-size: 0.85rem;">
                             Tutup
                         </button>
@@ -1824,6 +1834,8 @@
             if(badgeEl) badgeEl.innerHTML = reasonBadgeHtml;
             const diagBadgeEl = document.getElementById('diag-reason-badge');
             if(diagBadgeEl) diagBadgeEl.innerHTML = reasonBadgeHtml;
+            const logoutWarningEl = document.getElementById('confirm-logout-warning');
+            if(logoutWarningEl) logoutWarningEl.style.display = pendingSelectedReason === 'logout' ? 'block' : 'none';
 
             try {
                 cleanupStrayBackdrops();
@@ -1877,6 +1889,8 @@
                 document.getElementById('diag-loading-view').style.display = 'block';
                 document.getElementById('diag-success-view').style.display = 'none';
                 document.getElementById('diag-error-view').style.display = 'none';
+                const liveGuideResetEl = document.getElementById('diag-live-guide');
+                if(liveGuideResetEl) liveGuideResetEl.style.display = 'none';
                 diagModalInstance.show();
             } catch(e) {
                 console.log("Modal diag error:", e);
@@ -2008,6 +2022,11 @@
                         document.getElementById('diag-loading-view').style.display = 'none';
                         document.getElementById('diag-error-view').style.display = 'block';
                         document.getElementById('diag-error-msg').innerText = data.error || 'Gagal klaim garansi.';
+                        const liveGuideEl = document.getElementById('diag-live-guide');
+                        if(liveGuideEl) {
+                            const errText = String(data.error || '');
+                            liveGuideEl.style.display = (errText.indexOf('masih aktif') !== -1 || errText.indexOf('LIVE') !== -1) ? 'block' : 'none';
+                        }
                         showAlert('replace-alert', '❌ <b>GAGAL:</b> ' + (data.error || 'Gagal klaim garansi.'), 'danger');
                     }
                 }, 600);
@@ -2017,6 +2036,8 @@
                 clearInterval(progressInterval);
                 document.getElementById('diag-loading-view').style.display = 'none';
                 document.getElementById('diag-error-view').style.display = 'block';
+                const liveGuideCatchEl = document.getElementById('diag-live-guide');
+                if(liveGuideCatchEl) liveGuideCatchEl.style.display = 'none';
                 if (err && err.name === 'AbortError') {
                     document.getElementById('diag-error-msg').innerText = 'Prosesnya lebih lama dari biasanya dan akun Anda mungkin sudah terganti di server. Tutup pesan ini lalu refresh halaman untuk melihat status terbaru. Jangan klaim ulang dulu sebelum refresh.';
                     showAlert('replace-alert', 'Proses klaim lebih lama dari biasanya. Refresh halaman untuk melihat status terbaru sebelum mencoba lagi.', 'warning');
